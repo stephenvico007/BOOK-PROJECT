@@ -1,0 +1,138 @@
+Christy & Victor Udoh Foundation
+Book Donation & Distribution Management System — PRB
+1. Project Overview
+
+The system will help the foundation manage the complete lifecycle of donated books:
+
+Donor
+  ↓
+Book Donation
+  ↓
+Books received & recorded
+  ↓
+Books stored / available
+  ↓
+Beneficiary / School
+  ↓
+Distribution
+  ↓
+Track exactly where the books went
+
+The main goal is accountability.
+
+Instead of having information scattered across notebooks, spreadsheets, WhatsApp messages, or memory, the backend will keep a record of:
+
+Who donated the books
+What books were donated
+How many were received
+Where the books are currently available
+Which school/beneficiary received them
+How many were distributed
+When they were distributed
+Who recorded the distribution
+2. Main Users
+
+I recommend three roles.
+
+Admin
+
+The foundation administrator has full access.
+
+Can:
+
+Manage users
+Manage donors
+Manage books
+Record donations
+Manage schools/beneficiaries
+Record distributions
+View inventory
+View donation history
+View distribution history
+View reports/statistics
+Staff
+
+Foundation staff can perform day-to-day operations.
+
+Can:
+
+Register donors
+Record donations
+Add/update books
+View inventory
+Register beneficiaries/schools
+Record distributions
+View donation/distribution records
+
+But they shouldn't be able to manage administrator accounts or sensitive system settings.
+
+Viewer
+
+Optional, but I think it is useful.
+
+A viewer can:
+
+View books
+View donors
+View beneficiaries
+View inventory
+View donation/distribution history
+
+But cannot create, edit, delete, or distribute anything.
+
+We can leave this role out of the first MVP if we want to keep the system smaller.
+
+
+//FOLDER STRUCTURE//
+CVU-FOUNDATION/
+│
+├── src/
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── controller/
+│   │   ├── auth.controller.js
+│   │   ├── user.controller.js
+│   │   ├── donor.controller.js
+│   │   ├── book.controller.js
+│   │   ├── donation.controller.js
+│   │   ├── beneficiary.controller.js
+│   │   ├── distribution.controller.js
+│   │   └── report.controller.js
+│   │
+│   ├── middleware/
+│   │   ├── protect.middleware.js
+│   │   ├── role.middleware.js
+│   │   ├── validate.middleware.js
+│   │   └── upload.middleware.js
+│   │
+│   ├── model/
+│   │   ├── user.model.js
+│   │   ├── donor.model.js
+│   │   ├── book.model.js
+│   │   ├── donation.model.js
+│   │   ├── beneficiary.model.js
+│   │   └── distribution.model.js
+│   │
+│   ├── route/
+│   │   ├── auth.route.js
+│   │   ├── user.route.js
+│   │   ├── donor.route.js
+│   │   ├── book.route.js
+│   │   ├── donation.route.js
+│   │   ├── beneficiary.route.js
+│   │   ├── distribution.route.js
+│   │   ├── inventory.route.js
+│   │   └── report.route.js
+│   │
+│   ├── utils/
+│   │   ├── generateToken.js
+│   │   └── generateReference.js
+│   │
+│   ├── app.js
+│   └── index.js
+│
+├── .env
+├── .gitignore
+├── package.json
+└── README.md
