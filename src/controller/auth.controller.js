@@ -4,13 +4,33 @@ import generateToken from "../utils/generateToken.js";
 
 export const register = async (req, res) => {
     try {
-        const { name, email, password, phone, role } = req.body;
+       const { name, email, password, phone } = req.body;
 
         if (!name || !email || !password || !phone) {
-            return res.status(400).json({
-                message: "Please provide name, email, password and phone"
-            });
-        }
+    return res.status(400).json({
+        message: "Name, email, password and phone are required"
+    });
+}
+
+if (password.length < 8) {
+    return res.status(400).json({
+        message: "Password must be at least 8 characters"
+    });
+}
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailRegex.test(email)) {
+    return res.status(400).json({
+        message: "Please provide a valid email address"
+    });
+}
+
+if (phone.length < 7) {
+    return res.status(400).json({
+        message: "Please provide a valid phone number"
+    });
+}
 
         const existingUser = await User.findOne({ email });
 
@@ -27,7 +47,7 @@ export const register = async (req, res) => {
             email,
             password: hashedPassword,
             phone,
-            role: role || "staff"
+            role: "staff"
         });
 
         res.status(201).json({
@@ -52,11 +72,17 @@ export const login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        if (!email || !password) {
-            return res.status(400).json({
-                message: "Please provide email and password"
-            });
-        }
+      if (!email || !password) {
+    return res.status(400).json({
+        message: "Email and password are required"
+    });
+}
+
+if (password.length < 8) {
+    return res.status(400).json({
+        message: "Password must be at least 8 characters"
+    });
+}
 
         const user = await User.findOne({ email });
 

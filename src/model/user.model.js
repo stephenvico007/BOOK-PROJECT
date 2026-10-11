@@ -5,6 +5,8 @@ const userSchema = new mongoose.Schema(
         name: {
             type: String,
             required: true,
+                  minlength: 3,
+      maxlength: 50,
             trim: true
         },
 
@@ -42,6 +44,22 @@ const userSchema = new mongoose.Schema(
         isActive: {
             type: Boolean,
             default: true
+        },
+
+        // OTP fields
+        otp: {
+            type: String,
+            default: null
+        },
+
+        otpExpiresAt: {
+            type: Date,
+            default: null
+        },
+
+        isEmailVerified: {
+            type: Boolean,
+            default: false
         }
     },
     {

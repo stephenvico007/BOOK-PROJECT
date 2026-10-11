@@ -1,5 +1,5 @@
 import express from "express";
-import { getUsers, getUserById } from "../controller/user.controller.js";
+import { getUsers, getUserById, updateUser, deleteUser, restoreUser } from "../controller/user.controller.js";
 import protect from "../middleware/protect.middleware.js";
 import isRole from "../middleware/role.middleware.js";
 
@@ -17,5 +17,22 @@ router.get(
     isRole(["admin"]),
     getUserById
 );
-
+router.patch(
+    "/:id",
+    protect,
+    isRole(["admin"]),
+    updateUser
+);
+router.delete(
+    "/:id",
+    protect,
+    isRole(["admin"]),
+    deleteUser
+);
+router.patch(
+    "/:id/restore",
+    protect,
+    isRole(["admin"]),
+    restoreUser
+);
 export default router;
