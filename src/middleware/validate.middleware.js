@@ -1,3 +1,4 @@
+
 const validate = (schema) => {
     return (req, res, next) => {
         try {
@@ -15,8 +16,11 @@ const validate = (schema) => {
             }
 
             req.body = result.data.body;
+            req.params = result.data.params;
+            req.query = result.data.query;
 
             next();
+
         } catch (error) {
             console.error("Validation middleware error:", error);
 

@@ -1,8 +1,15 @@
-const isRole = (allowedRoles) => {
+
+const isRole = (allowedRoles = []) => {
     return (req, res, next) => {
         if (!req.user) {
             return res.status(401).json({
                 message: "Not authorized"
+            });
+        }
+
+        if (!Array.isArray(allowedRoles)) {
+            return res.status(500).json({
+                message: "Invalid role configuration"
             });
         }
 

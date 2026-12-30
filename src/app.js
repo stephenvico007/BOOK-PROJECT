@@ -7,7 +7,7 @@ import authRoute from "./route/auth.route.js";
 import userRoute from "./route/user.route.js";
 import bookRoute from "./route/book.route.js";
 import donationRoute from "./route/donation.route.js";
-import beneficiaryRoute from"./route/beneficiary.route.js";
+import beneficiaryRoute from "./route/beneficiary.route.js";
 import distributionRoute from "./route/distribution.route.js";
 import inventoryRoute from "./route/inventory.route.js";
 import reportRoute from "./route/report.route.js";

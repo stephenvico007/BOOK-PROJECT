@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -5,8 +6,8 @@ const userSchema = new mongoose.Schema(
         name: {
             type: String,
             required: true,
-                  minlength: 3,
-      maxlength: 50,
+            minlength: 3,
+            maxlength: 50,
             trim: true
         },
 
@@ -15,7 +16,8 @@ const userSchema = new mongoose.Schema(
             required: true,
             unique: true,
             lowercase: true,
-            trim: true
+            trim: true,
+            match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please provide a valid email"]
         },
 
         password: {
@@ -27,6 +29,7 @@ const userSchema = new mongoose.Schema(
         phone: {
             type: String,
             required: true,
+            unique: true,
             trim: true
         },
 
